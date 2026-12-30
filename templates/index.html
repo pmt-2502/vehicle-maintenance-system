@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PVMIS - Personal Vehicle Maintenance Information System</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            500: '#8b5cf6',
+                            600: '#8b5cf6',
+                            700: '#7c3aed',
+                            800: '#6d28d9',
+                            900: '#4c1d95'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        (() => {
+            try {
+                const savedTheme = localStorage.getItem('pvmis_theme_v1');
+                document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
+            } catch (error) {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        })();
+    </script>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[9999] flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="app-root" class="min-h-screen flex flex-col"></div>
+
+    <!-- MODAL CONTAINER -->
+    <div id="modal-container" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[999] hidden flex items-center justify-center p-4">
+        <div id="modal-content" class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto custom-scrollbar transform transition-all scale-95 opacity-0"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/core/i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/data/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/data/store.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/core/helpers.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/views/layout.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/views/auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/views/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/views/vehicles.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/views/schedules.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/views/history.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/views/reports.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/views/customers.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/views/admin.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
